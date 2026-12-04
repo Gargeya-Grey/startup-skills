@@ -58,3 +58,5 @@ The Council includes a Python 3 diagnostics script for runway, unit economics, p
 ## Credits and licensing
 
 Solo Founder Council is an independent educational synthesis. Its [upstream manifest](solo-founder-council-plugin/.claude-plugin/plugin.json) declares MIT. The supplied ZIP has no standalone license notice. Bartlett Laws credits Steven Bartlett’s *The Diary of a CEO: The 33 Laws of Business and Life* (2023). The Bartlett notes paraphrase the ideas and retain selected chapter titles. The supplied Bartlett package does not declare a redistribution license for downstream users. Each pack retains its own provenance.
+
+The Council also discusses buyer fear of making the wrong choice (FOMU). Credit for the [FOMU research](https://www.jolteffect.com/blog/fear-of-messing-up) goes to Matthew Dixon and Ted McKenna, authors of *The JOLT Effect*.

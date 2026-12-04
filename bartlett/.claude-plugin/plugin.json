@@ -1,0 +1,8 @@
+{
+  "name": "bartlett",
+  "version": "0.1.0",
+  "description": "Personal distillation of the 33 Laws in Steven Bartlett's The Diary of a CEO, split into four pillar skills (self, story, philosophy, team) plus an index router.",
+  "author": {
+    "name": "Gargeya"
+  }
+}

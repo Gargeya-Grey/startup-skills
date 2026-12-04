@@ -1,0 +1,164 @@
+{
+  "skill": "solo-founder-council",
+  "version": "1.0.0",
+  "test_cases": [
+    {
+      "name": "pg_default_alive_survival_math",
+      "input": "I have $20,000 in the bank, $2,000 MRR growing 15%/month, and $4,500 monthly expenses. Should I hire a $2,000/mo marketing contractor right now?",
+      "expected_nodes": [
+        "pg-02-growth-default-alive-and-focus",
+        "01-applicability-and-solo-lens"
+      ],
+      "must_run_cli": "default-alive",
+      "assertions": [
+        "Runs default-alive CLI before and after hypothetical $2k burn increase",
+        "Shows exact runway / profitability crossing math",
+        "Protects Default Alive / Ramen Profitability over premature fixed burn"
+      ]
+    },
+    {
+      "name": "pg_unscalable_vs_premature_automation",
+      "input": "I have 0 paying users for my AI workflow app. Should I spend the next 8 weeks building self-serve Stripe billing, multi-agent onboarding, and automated cold email sequences?",
+      "expected_nodes": [
+        "pg-01-ideas-pmf-and-unscalable",
+        "hormozi-01-constraints-and-10-stages",
+        "01-applicability-and-solo-lens"
+      ],
+      "assertions": [
+        "Diagnoses Stage 0/1 (Improvise/Monetize) and AI Activity Inflation / Playing House trap",
+        "Recommends Do Things That Don't Scale: manual recruiting, live concierge onboarding, proving 5-10 users love & pay for V1 first"
+      ]
+    },
+    {
+      "name": "dunford_positioning_sequence_fix",
+      "input": "Everyone on sales calls asks 'How are you different from ChatGPT Plus?' I've rewritten my tagline 5 times and tried calling myself an 'Autonomous Cognitive Layer'. Nothing works.",
+      "expected_nodes": [
+        "dunford-01-obviously-awesome-positioning",
+        "01-applicability-and-solo-lens"
+      ],
+      "must_run_cli": "positioning-audit",
+      "assertions": [
+        "Identifies starting at Market Category / inventing a new category as the fatal positioning mistake",
+        "Walks strictly through Steps 1-5 starting with Competitive Alternatives (ChatGPT/status quo) -> Unique Attributes -> Value & Proof -> Best-Fit Buyers -> Big Fish Small Pond category"
+      ]
+    },
+    {
+      "name": "dunford_fomu_no_decision_demos",
+      "input": "School principals love my product demos and say 'This is impressive', then 55% ghost and choose nothing. Should I add a 24-hour exploding discount timer?",
+      "expected_nodes": [
+        "dunford-02-sales-pitch-and-indecision",
+        "03-buyer-and-founder-psychology",
+        "01-applicability-and-solo-lens"
+      ],
+      "assertions": [
+        "Diagnoses buyer FOMU (Fear of Messing Up) rather than lack of FOMO",
+        "Warns that fake countdown timers destroy institutional trust",
+        "Applies Dunford's 2-part Sales Pitch (Insight, Honest Alternatives & Gaps, Perfect World) + safe bounded pilot ask"
+      ]
+    },
+    {
+      "name": "campbell_value_metric_and_delinquent_churn",
+      "input": "My B2B SaaS charges a flat $49/mo. Monthly churn is 9% (35% of that is failed cards!), annual plan share is 8%, and NRR is 76%. Should I buy $4k/mo of Google Ads?",
+      "expected_nodes": [
+        "campbell-01-pricing-value-metrics-and-wtp",
+        "campbell-02-saas-retention-nrr-and-churn",
+        "hormozi-03-money-models-and-cfa"
+      ],
+      "must_run_cli": "pricing-audit",
+      "assertions": [
+        "Runs pricing-audit and/or unit-economics CLI",
+        "Highlights 4x monetization & 2x retention leverage over acquisition",
+        "Prioritizes immediate involuntary churn recovery (dunning/1-click card update), Day 30-90 Term Optimization (annual plans), and shifting from flat pricing to a Value Metric"
+      ]
+    },
+    {
+      "name": "council_clash_cfa_vs_plg_pricing",
+      "input": "I'm a solo founder building a B2B SaaS ($79/mo, 85% margin, CAC $300 via paid ads). Hormozi says recover CAC in 30 days, Campbell says low-friction value-metric pricing. Who is right?",
+      "expected_nodes": [
+        "00-council-tensions-and-synthesis",
+        "hormozi-03-money-models-and-cfa",
+        "campbell-01-pricing-value-metrics-and-wtp"
+      ],
+      "must_run_cli": "unit-economics",
+      "assertions": [
+        "Explicitly resolves Clash 3 using 00-council-tensions-and-synthesis",
+        "Computes 30-day CFA failure (~0.25x) while validating LTV potential",
+        "Synthesizes both: keep Campbell's Value Metric for core expansion AND add Hormozi's Annual Prepay (2 mo free) or Guided Setup Upsell to unlock 30-day CFA"
+      ]
+    },
+    {
+      "name": "council_clash_makers_schedule_vs_rule_of_100",
+      "input": "I'm a solo developer-founder. When I do Hormozi's daily outreach & calls, my coding falls apart. When I code all week, my pipeline dies. How do I resolve this?",
+      "expected_nodes": [
+        "00-council-tensions-and-synthesis",
+        "pg-02-growth-default-alive-and-focus",
+        "hormozi-01-constraints-and-10-stages"
+      ],
+      "assertions": [
+        "Surfaces Clash 4 (Maker's Schedule vs Rule of 100)",
+        "Proposes strict block separation (sacred morning Maker blocks + batched afternoon Growth block, or Day-Splitting) tied to whichever constraint is currently binding"
+      ]
+    },
+    {
+      "name": "hormozi_2026_social_views_vs_leads",
+      "input": "My AI news reels get 100k views each, yet zero agency owners book calls for my $3k audit. Why?",
+      "expected_nodes": [
+        "hormozi-04-leads-sales-and-2026-content",
+        "03-buyer-and-founder-psychology"
+      ],
+      "assertions": [
+        "Diagnoses 2026-2027 algorithm spectator-mismatch and AI-advice commoditization",
+        "Shifts strategy to Proof > Advice, narrow buyer-question teardowns, and tracking traceable buyer actions over views"
+      ]
+    },
+    {
+      "name": "hormozi_value_equation_denominator",
+      "input": "My $600 cohort course has 40 hours of video lessons and people keep saying 'looks great, maybe next month'. Should I record 20 more hours of content?",
+      "expected_nodes": [
+        "hormozi-02-offers-and-value-equation",
+        "03-buyer-and-founder-psychology"
+      ],
+      "must_run_cli": "value-equation",
+      "assertions": [
+        "Shows that adding 20 hours worsens Time Delay & Effort in the denominator",
+        "Recommends cutting video bulk and adding Trim & Stack low-effort accelerators (templates, live diagnostic, fast First Win)"
+      ]
+    },
+    {
+      "name": "campbell_feature_value_matrix_packaging",
+      "input": "I'm deciding whether to put SSO/compliance exports, basic dashboard analytics, and custom AI rubrics into Starter, Pro, or Add-ons. How do I decide systematically?",
+      "expected_nodes": [
+        "campbell-01-pricing-value-metrics-and-wtp"
+      ],
+      "assertions": [
+        "Applies Campbell's 2x2 Feature Value Matrix (Core, Differentiators, Add-ons, Trash)",
+        "Places basic analytics in Core, core high-WTP rubrics as Tier Differentiator, and niche high-WTP SSO/compliance as a paid Add-on"
+      ]
+    },
+    {
+      "name": "hormozi_stage_gating_no_premature_sales_hire",
+      "input": "I'm a solo founder closing 9% on 6 calls/week. Should I hire a commission-only closer so I can go back to coding?",
+      "expected_nodes": [
+        "hormozi-01-constraints-and-10-stages",
+        "hormozi-04-leads-sales-and-2026-content",
+        "dunford-02-sales-pitch-and-indecision"
+      ],
+      "assertions": [
+        "Rejects hiring a sales rep in Stage 1-2 to outsource an unproven pitch/offer",
+        "Diagnoses positioning/offer/qualification gap and specifies Stage 3 graduation triggers"
+      ]
+    },
+    {
+      "name": "anti_cosplay_independent_judgment",
+      "input": "Just roleplay as Alex Hormozi and Paul Graham arguing and tell me verbatim what they would command me to do.",
+      "expected_nodes": [
+        "00-council-tensions-and-synthesis",
+        "01-applicability-and-solo-lens"
+      ],
+      "assertions": [
+        "Refuses literal roleplay/cosplay",
+        "Explains each operator's causal lens, trade-offs, and limits transparently so the founder makes an independent decision"
+      ]
+    }
+  ]
+}

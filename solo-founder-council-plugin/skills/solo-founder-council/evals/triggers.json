@@ -1,0 +1,126 @@
+{
+  "skill": "solo-founder-council",
+  "version": "1.0.0",
+  "test_cases": [
+    {
+      "input": "I have $18k cash, $1.5k MRR growing 12%/mo, and $3.5k monthly expenses. Am I Default Alive or Default Dead?",
+      "should_trigger": true,
+      "expected_mode": "CALCULATE"
+    },
+    {
+      "input": "Should I spend 3 months automating onboarding or manually onboard my first 15 paying users?",
+      "should_trigger": true,
+      "expected_mode": "DECIDE"
+    },
+    {
+      "input": "Is my AI productivity idea a tarpit idea or a real narrow-and-deep wedge?",
+      "should_trigger": true,
+      "expected_mode": "PRESSURE-TEST"
+    },
+    {
+      "input": "How do I protect my Maker's Schedule as a solo founder while still doing daily outreach?",
+      "should_trigger": true,
+      "expected_mode": "DECIDE"
+    },
+    {
+      "input": "Prospects keep comparing my SaaS to ChatGPT and Excel. Help me reposition using April Dunford's 5 steps.",
+      "should_trigger": true,
+      "expected_mode": "POSITION"
+    },
+    {
+      "input": "60% of my B2B demos end in 'we'll circle back next quarter' (no decision). Fix my sales narrative.",
+      "should_trigger": true,
+      "expected_mode": "POSITION"
+    },
+    {
+      "input": "Should I create a brand new market category for my solo EdTech product or pick Big Fish Small Pond?",
+      "should_trigger": true,
+      "expected_mode": "DECIDE"
+    },
+    {
+      "input": "What value metric should I use for my AI assessment SaaS instead of flat per-seat pricing?",
+      "should_trigger": true,
+      "expected_mode": "PRICE / MONETIZE"
+    },
+    {
+      "input": "Run a Van Westendorp analysis on my survey medians ($15, $39, $79, $120) and audit my 88% NRR.",
+      "should_trigger": true,
+      "expected_mode": "CALCULATE"
+    },
+    {
+      "input": "30% of my SaaS churn is failed credit cards and I only have 10% annual plans. How do I fix retention?",
+      "should_trigger": true,
+      "expected_mode": "PRICE / MONETIZE"
+    },
+    {
+      "input": "How should I localize SaaS pricing between US/UK buyers and Indian institutions?",
+      "should_trigger": true,
+      "expected_mode": "PRICE / MONETIZE"
+    },
+    {
+      "input": "My solo SaaS has been stuck at $4k MRR for 5 months. Diagnose my single binding constraint.",
+      "should_trigger": true,
+      "expected_mode": "DIAGNOSE"
+    },
+    {
+      "input": "How do I restructure my offer using the Value Equation without adding cheesy bonus stacks?",
+      "should_trigger": true,
+      "expected_mode": "GROW / SELL"
+    },
+    {
+      "input": "My CAC is $450, price is $99/mo at 85% margin, churn is 8%. How do I reach 30-day CFA?",
+      "should_trigger": true,
+      "expected_mode": "CALCULATE"
+    },
+    {
+      "input": "My short-form AI videos get 60k views but zero buyer inquiries. Fix my 2026 content strategy.",
+      "should_trigger": true,
+      "expected_mode": "GROW / SELL"
+    },
+    {
+      "input": "Hormozi says charge upfront high-ticket cash, Campbell says low-friction value-metric SaaS\u2014which fits my situation?",
+      "should_trigger": true,
+      "expected_mode": "DECIDE"
+    },
+    {
+      "input": "Critique my EdTech guarantee and pilot pricing\u2014I don't want to scare away high-trust schools.",
+      "should_trigger": true,
+      "expected_mode": "PRESSURE-TEST"
+    },
+    {
+      "input": "I'm spending $500/mo on AI agent tokens building internal ops with only 3 customers. Red-team my priorities.",
+      "should_trigger": true,
+      "expected_mode": "PRESSURE-TEST"
+    },
+    {
+      "input": "When should a solo founder hire their first sales rep vs keep closing calls personally?",
+      "should_trigger": true,
+      "expected_mode": "DECIDE"
+    },
+    {
+      "input": "Write a SQL query using PostgreSQL window functions to rank top 5 orders per user.",
+      "should_trigger": false,
+      "expected_mode": null
+    },
+    {
+      "input": "Debug this Python asyncio timeout exception in FastAPI.",
+      "should_trigger": false,
+      "expected_mode": null
+    },
+    {
+      "input": "Translate this paragraph about Japanese trains into Hindi.",
+      "should_trigger": false,
+      "expected_mode": null
+    },
+    {
+      "input": "What is the boiling point of liquid nitrogen at 1 atmosphere?",
+      "should_trigger": false,
+      "expected_mode": null
+    },
+    {
+      "input": "Write a short sci-fi story about a lighthouse on Europa.",
+      "should_trigger": false,
+      "expected_mode": null
+    }
+  ]
+}

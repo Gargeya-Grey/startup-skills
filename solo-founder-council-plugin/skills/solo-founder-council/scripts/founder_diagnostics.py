@@ -66,7 +66,10 @@ def cmd_unit_economics(args):
     elif cfa_ratio >= 1.0:
         cfa_status = "SELF_FUNDED_CFA (Level 2, 1x-2x CAC: 30-day gross profit covers CAC; add annual prepay or an upsell to reach Level 3)"
     else:
-        cfa_status = "CASH_DRAINING (<1x: fix Money Model / Annual Prepay before scaling paid ads)"
+        # Level 1 (lifetime baseline, /training/money/cfa): lifetime gross profit > CAC. With 0% churn the lifetime is unbounded.
+        lifetime_covers_cac = (monthly_gp > 0) if churn <= 0 else (ltv_gp > cac)
+        cfa_status = ("LIFETIME_BASELINE_CFA (Level 1: lifetime gross profit covers CAC, but 30-day gross profit does not, so each new customer drains cash until payback; fix Money Model / Annual Prepay before scaling paid ads)" if lifetime_covers_cac
+                      else "CASH_DRAINING (below Level 1: lifetime gross profit does not cover CAC; fix price, margin or retention before any paid acquisition)")
 
     flags = []
     if gm < 0.70:
@@ -258,7 +261,7 @@ def cmd_stage_check(args):
 
     return {
         "fte_excluding_freelancers": fte,
-        "fte_band_note": "Employee bands and 'count employees, not freelancers' follow acquisition.com/training/context; stage names and constraints follow acquisition.com/training/scalingstart; graduation actions are council adaptations.",
+        "fte_band_note": "Employee bands and 'count employees, not freelancers' follow acquisition.com/training/context. Council reading: --fte counts the founder as the first head, so Hormozi's '1' at Stages 1-2 is the solo founder; near a band edge, a count without the founder can land one stage lower. Stage names and constraints follow acquisition.com/training/scalingstart; graduation actions are council adaptations.",
         "stage_number": stage[0],
         "stage_name": stage[1],
         "primary_constraint": stage[2],
@@ -375,7 +378,7 @@ def main():
 
     # 4. stage-check
     p4 = sub.add_parser("stage-check", help="10-Stage Scaling Roadmap placement (0-9)")
-    p4.add_argument("--fte", type=int, required=True, help="Full-time headcount incl. founder (council convention: exclude freelancers)")
+    p4.add_argument("--fte", type=int, required=True, help="Full-time headcount incl. founder, excluding freelancers (council reading of Hormozi's employee bands: the founder is the first head)")
     p4.add_argument("--has-paying-customers", action="store_true")
     p4.add_argument("--consistent-leads", action="store_true")
     p4.add_argument("--monthly-churn", type=float, default=None)

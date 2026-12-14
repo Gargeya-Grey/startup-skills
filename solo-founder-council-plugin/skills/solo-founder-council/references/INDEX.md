@@ -49,7 +49,7 @@ STAGE 2-4 (Predictable Acquisition, Cash Payback & Retention)
   - `[[03-buyer-and-founder-psychology]]` — Unified buyer & founder psychology (Status-quo inertia, FOMU/indecision, 2026 Trust Equation, Loss Aversion, WTP Anchoring, Schlep Blindness, Dopamine Traps).
 - **Paul Graham**
   - `[[pg-01-ideas-pmf-and-unscalable]]` — Organic ideas, Tarpit trap, fast-deciding first customers, 100 loving users, Do Things That Don't Scale, Schlep Blindness.
-  - `[[pg-02-growth-default-alive-and-focus]]` — Compounding weekly growth, Default Alive/Dead, Ramen Profitability, Maker's Schedule, Founder Mode (Sept 2024), Top Idea in Mind, Power Over Profit (Sept 2026), 15%/month yardstick.
+  - `[[pg-02-growth-default-alive-and-focus]]` — Compounding weekly growth, Default Alive/Dead, Ramen Profitability, Maker's Schedule, Founder Mode (Sept 2024), Top Idea in Mind, Power Over Profit (Sept 2026), 15%/month high-growth reference point.
 - **April Dunford**
   - `[[dunford-01-obviously-awesome-positioning]]` — 5+1 Positioning Sequence (2nd edition, Feb 2026: five steps), Competitive Alternatives (incl. Status Quo), Differentiated Value, Target Market Characteristics, Market Category Selection, Positioning an AI Product (May 2026).
   - `[[dunford-02-sales-pitch-and-indecision]]` — *Sales Pitch* 2-Part Narrative (Setup + Follow-Through), Buyer FOMU / No-Decision (the 40–60% stat is Dixon & McKenna's *JOLT Effect*), pitch as positioning test, Teaching Buyers How to Buy.

@@ -22,7 +22,7 @@ Once an early product shows real pull, solo founders rarely fail from lack of in
 ## 3. Startup = Compounding Growth (Weekly Cadence)
 - **Core Metric**: Pick ONE north-star growth metric (typically **revenue**; active usage only if pre-monetization) and measure it **weekly**, not quarterly.
 - **Why Weekly Matters**: Compounding 5–7% per week feels tiny in Week 1, yet `1.05^52 = 12.6x/year`. Weekly measurement turns "grow the startup" into Friday accountability ("3 new paying users by Sunday—how?").
-- **Solo Calibration (monthly yardstick)**: A calm bootstrapped SaaS does not need 7%/week forever. PG's worked example (*How to Earn a Billion Dollars*, June 2026, https://paulgraham.com/earn.html): success rests on growth rate (users so happy they tell friends) and duration (market size); 15%/month is about 3.3%/week and about 4,384x in 5 years. Use 15%/month as the yardstick for whether momentum is real or stalling.
+- **Solo Calibration (monthly reference point)**: A calm bootstrapped SaaS does not need 7%/week forever. PG's worked example (*How to Earn a Billion Dollars*, June 2026, https://paulgraham.com/earn.html): success rests on growth rate (users so happy they tell friends) and duration (market size); 15%/month is about 3.3%/week and about 4,384x in 5 years. Council reading: treat 15%/month as a high-growth reference point, not a pass-or-fail line. Judge momentum against the founder's own goal and baseline: 5%/month is about 1.8x a year, which can be healthy for a profitable bootstrapped business.
 
 ## 4. Maker's Schedule vs. Manager's Schedule
 - **Manager's Schedule**: Days split into 1-hour meeting slots. Adding one 30-minute call costs 30 minutes.

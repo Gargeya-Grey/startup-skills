@@ -1,10 +1,12 @@
 # Changelog
 
-## 1.2.1 (2026-12-15) — Source corrections
+## 1.2.2 (2026-12-15) — Source corrections
 
-This release brings the public copy up to the maintained version. Versions 1.1.0 to 1.2.0 were not published here.
+This release brings the public copy up to the maintained version. Versions 1.1.0 to 1.2.1 were not published here.
 
-- **Hormozi, money models:** the CFA levels follow Hormozi's own lesson. Level 1 is the lifetime contribution baseline (lifetime gross profit above CAC, ideally 3x or more). Level 2 is self-funded (30-day gross profit of at least 1x CAC). Level 3 is compounding (at least 2x CAC). `founder_diagnostics.py unit-economics` reports these levels, and it reports a zero CAC instead of dividing by it.
+- **Hormozi, money models:** the CFA levels follow Hormozi's own lesson. Level 1 is the lifetime contribution baseline (lifetime gross profit above CAC, ideally 3x or more). Level 2 is self-funded (30-day gross profit of at least 1x CAC). Level 3 is compounding (at least 2x CAC). `founder_diagnostics.py unit-economics` reports all three levels, reports `CASH_DRAINING` only below Level 1, and reports a zero CAC instead of dividing by it.
+- **Stage check:** `--fte` counts the founder as the first head. The output labels this as the council's reading of Hormozi's employee bands.
+- **Paul Graham, growth:** 15%/month is a high-growth reference point from Graham's example, not a pass-or-fail line. The council judges momentum against the founder's own goal and baseline.
 - **Hormozi, offers:** "Four Offer Types (16 Mechanisms)" replaces the earlier pillar wording, with the course's own names.
 - **Hormozi, constraints:** the step names, the one-week time study and the price-test rule follow Hormozi's own words. The employee bands follow Hormozi's published stage table.
 - **Sources:** quotes from Paul Graham and April Dunford match their published wording. FOMU is credited to Matthew Dixon and Ted McKenna, and the 40–60% figure to *The JOLT Effect*. A council reading or hypothesis now carries a label, so it does not read as an operator's own claim.

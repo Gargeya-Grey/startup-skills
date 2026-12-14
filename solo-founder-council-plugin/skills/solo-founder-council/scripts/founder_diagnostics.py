@@ -2,10 +2,10 @@
 """
 Solo Founder Council Diagnostics CLI (Pure Python Stdlib — Zero Dependencies)
 Deterministic calculators across all 4 operators:
-  1. unit-economics    (Hormozi + Campbell): LTV, GP, LTV:CAC, Payback, 30d CFA, Churn Ceiling, NRR
+  1. unit-economics    (Hormozi + Campbell): LTV, GP, LTV:CAC, Payback, 30d CFA (30-day gross profit vs CAC), Churn Ceiling, NRR
   2. default-alive     (Paul Graham)       : Runway months, profitability crossing, Default Alive/Dead
   3. value-equation    (Alex Hormozi)      : Value Index + marginal sensitivity ranking
-  4. stage-check       (Hormozi + PG)      : 10-Stage Roadmap (0-9, FTEs only) + metric overrides
+  4. stage-check       (Hormozi + PG)      : 10-Stage Roadmap (0-9) + metric overrides; employee bands from Acquisition.com
   5. pricing-audit     (Patrick Campbell)  : SaaS monetization, NRR, delinquent churn & Van Westendorp
   6. positioning-audit (April Dunford)     : 5-Component positioning sequence integrity check
 """
@@ -48,19 +48,28 @@ def cmd_unit_economics(args):
 
     ltv_cac = (ltv_gp / cac) if cac > 0 else float("inf")
     payback = (cac / monthly_gp) if monthly_gp > 0 else float("inf")
-    cfa_basis = cac + init_cogs
-    cfa_ratio = (cash_30d / cfa_basis) if cfa_basis > 0 else float("inf")
+    # CFA (Acquisition.com Money Models lesson, https://www.acquisition.com/training/money/context):
+    # Level 2 (self-funded) is 30-day gross profit >= CAC; Level 3 (compounding) is >= 2x CAC (see /training/money/cfa).
+    # Gross profit is already net of COGS, so COGS is not added to CAC.
+    gp_30d = cash_30d - init_cogs
+    cfa_ratio = (gp_30d / cac) if cac > 0 else None
 
     # Monthly & annualized NRR approximation
     monthly_nrr = 1.0 + exp - churn
     annual_nrr_pct = (monthly_nrr ** 12) * 100.0 if churn > 0 or exp > 0 else 100.0
 
-    if cfa_ratio >= 2.0:
-        cfa_status = "COMPOUNDING_CFA (>=2x 30-day cash vs CAC+COGS: self-funding growth)"
+    if cfa_ratio is None:
+        cfa_status = ("CASH_DRAINING (no CAC entered, but 30-day gross profit is negative: fix price or delivery cost)" if gp_30d < 0
+                      else "ZERO_CAC (no acquisition cost entered: the CFA ratio does not apply)")
+    elif cfa_ratio >= 2.0:
+        cfa_status = "COMPOUNDING_CFA (Level 3, >=2x CAC in 30-day gross profit: each customer funds the next)"
     elif cfa_ratio >= 1.0:
-        cfa_status = "BREAKEVEN_CFA (1x-2x: cash neutral in 30d; add annual prepay or upsell)"
+        cfa_status = "SELF_FUNDED_CFA (Level 2, 1x-2x CAC: 30-day gross profit covers CAC; add annual prepay or an upsell to reach Level 3)"
     else:
-        cfa_status = "CASH_DRAINING (<1x: fix Money Model / Annual Prepay before scaling paid ads)"
+        # Level 1 (lifetime baseline, /training/money/cfa): lifetime gross profit > CAC. With 0% churn the lifetime is unbounded.
+        lifetime_covers_cac = (monthly_gp > 0) if churn <= 0 else (ltv_gp > cac)
+        cfa_status = ("LIFETIME_BASELINE_CFA (Level 1: lifetime gross profit covers CAC, but 30-day gross profit does not, so each new customer drains cash until payback; fix Money Model / Annual Prepay before scaling paid ads)" if lifetime_covers_cac
+                      else "CASH_DRAINING (below Level 1: lifetime gross profit does not cover CAC; fix price, margin or retention before any paid acquisition)")
 
     flags = []
     if gm < 0.70:
@@ -84,7 +93,8 @@ def cmd_unit_economics(args):
             "ltv_gross_profit": round(ltv_gp, 2),
             "ltv_to_cac_ratio": round(ltv_cac, 2) if ltv_cac != float("inf") else "INF",
             "cac_payback_months": round(payback, 2) if payback != float("inf") else "INF",
-            "cfa_30d_ratio": round(cfa_ratio, 2) if cfa_ratio != float("inf") else "INF",
+            "gross_profit_30d": round(gp_30d, 2),
+            "cfa_30d_ratio": round(cfa_ratio, 2) if cfa_ratio is not None else None,
             "cfa_status": cfa_status,
             "churn_ceiling_customers": round(max_cust, 1) if max_cust is not None else None,
             "churn_ceiling_mrr": round(max_mrr, 2) if max_mrr is not None else None,
@@ -235,13 +245,13 @@ def cmd_stage_check(args):
     elif fte <= 19:
         stage = (5, "Productize", "Low LTV per customer.", "Introduce expansion/continuity/value-metric upsells (Hormozi/Campbell).")
     elif fte <= 49:
-        stage = (6, "Optimize", "Spend outpaces growth efficiency.", "Improve conversion, margins, pricing, and management cadence.")
+        stage = (6, "Optimize", "Time and resources wasted on additional work.", "Improve conversion, margins, pricing, and management cadence.")
     elif fte <= 99:
         stage = (7, "Categorize", "Disorganized pipelines & routing.", "Segment leads, customers, support, and hiring pipelines.")
     elif fte <= 249:
         stage = (8, "Specialize", "Generalists hit complexity wall.", "Build specialized functional teams and leaders.")
     else:
-        stage = (9, "Capitalize", "Enterprise scale & capital allocation.", "Optimize balance sheet, M&A, governance.")
+        stage = (9, "Capitalize", "Growth plateaus, or the main product line grows slower than wanted.", "Optimize balance sheet, M&A, governance.")
 
     overrides = []
     if close_rate is not None and close_rate < 15.0 and has_sales:
@@ -251,6 +261,7 @@ def cmd_stage_check(args):
 
     return {
         "fte_excluding_freelancers": fte,
+        "fte_band_note": "Employee bands and 'count employees, not freelancers' follow acquisition.com/training/context. Council reading: --fte counts the founder as the first head, so Hormozi's '1' at Stages 1-2 is the solo founder; near a band edge, a count without the founder can land one stage lower. Stage names and constraints follow acquisition.com/training/scalingstart; graduation actions are council adaptations.",
         "stage_number": stage[0],
         "stage_name": stage[1],
         "primary_constraint": stage[2],
@@ -270,7 +281,7 @@ def cmd_pricing_audit(args):
     if not has_vm:
         flags.append("Flat/seat-only pricing detected -> Design a Value Metric aligned with customer outcomes/usage to unlock NRR > 100%.")
     if annual_share is not None and annual_share < 25.0:
-        flags.append(f"Low annual plan share ({annual_share:.1f}%) -> Trigger Day 30-90 Term Optimization (2 months free) to cut churn 3x-5x & lift CFA cash.")
+        flags.append(f"Low annual plan share ({annual_share:.1f}%) -> Test Day 30-90 Term Optimization (2 months free): hypothesis that annual plans cut churn and lift CFA cash (council heuristic; no sourced multiple).")
     if invol_share is not None and invol_share >= 20.0:
         flags.append(f"High involuntary churn share ({invol_share:.1f}% of churn) -> Implement pre-dunning, smart retries & 1-click no-login card recovery immediately.")
     if nrr is not None and nrr < 100.0:
@@ -367,7 +378,7 @@ def main():
 
     # 4. stage-check
     p4 = sub.add_parser("stage-check", help="10-Stage Scaling Roadmap placement (0-9)")
-    p4.add_argument("--fte", type=int, required=True, help="Full-time headcount incl. founder (exclude freelancers)")
+    p4.add_argument("--fte", type=int, required=True, help="Full-time headcount incl. founder, excluding freelancers (council reading of Hormozi's employee bands: the founder is the first head)")
     p4.add_argument("--has-paying-customers", action="store_true")
     p4.add_argument("--consistent-leads", action="store_true")
     p4.add_argument("--monthly-churn", type=float, default=None)

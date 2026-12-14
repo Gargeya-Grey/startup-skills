@@ -1,5 +1,5 @@
 ---
-description: "Paul Graham's survival and execution principles: Compounding Weekly Growth, Default Alive vs Default Dead, Ramen Profitability, Maker's Schedule, Founder Mode, and Top Idea in Your Mind."
+description: "Paul Graham's survival and execution principles: Compounding Weekly Growth, Default Alive vs Default Dead, Ramen Profitability, Maker's Schedule, Founder Mode, Top Idea in Your Mind, and Power Over Profit."
 connections: [pg-01-ideas-pmf-and-unscalable, 01-applicability-and-solo-lens, 02-decision-heuristics, hormozi-01-constraints-and-10-stages]
 ---
 
@@ -21,8 +21,8 @@ Once an early product shows real pull, solo founders rarely fail from lack of in
 
 ## 3. Startup = Compounding Growth (Weekly Cadence)
 - **Core Metric**: Pick ONE north-star growth metric (typically **revenue**; active usage only if pre-monetization) and measure it **weekly**, not quarterly.
-- **Why Weekly Matters**: Compounding 5–7% per week feels tiny in Week 1, yet `1.05^52 = 12.6x/year`. Measuring weekly turns vague ambition ("grow the startup") into concrete Friday accountability ("we need 3 new paying users by Sunday—how?").
-- **Solo Calibration**: If you are building a calm bootstrapped SaaS rather than a VC rocketship, you do not *need* 7%/week forever—but tracking weekly net-new revenue keeps you brutally honest about whether momentum is real or stalling.
+- **Why Weekly Matters**: Compounding 5–7% per week feels tiny in Week 1, yet `1.05^52 = 12.6x/year`. Weekly measurement turns "grow the startup" into Friday accountability ("3 new paying users by Sunday—how?").
+- **Solo Calibration (monthly reference point)**: A calm bootstrapped SaaS does not need 7%/week forever. PG's worked example (*How to Earn a Billion Dollars*, June 2026, https://paulgraham.com/earn.html): success rests on growth rate (users so happy they tell friends) and duration (market size); 15%/month is about 3.3%/week and about 4,384x in 5 years. Council reading: treat 15%/month as a high-growth reference point, not a pass-or-fail line. Judge momentum against the founder's own goal and baseline: 5%/month is about 1.8x a year, which can be healthy for a profitable bootstrapped business.
 
 ## 4. Maker's Schedule vs. Manager's Schedule
 - **Manager's Schedule**: Days split into 1-hour meeting slots. Adding one 30-minute call costs 30 minutes.
@@ -34,5 +34,10 @@ Once an early product shows real pull, solo founders rarely fail from lack of in
 - **Rule**: Deliberately engineer your environment so **product utility + paying customer acquisition** stay in the top mental slot. Avoid unnecessary legal/corporate complexity, premature co-founder drama, and low-yield side gigs.
 
 ## 6. Founder Mode & Relentlessly Resourceful
-- **Founder Mode** (2024–2026 essay): As you eventually add contractors or employees (Stage 3+), don't blindly delegate critical craft into black boxes ("hire good people and stay out of details"). Stay directly connected to customer reality, skip-level quality, and core product truth without micromanaging trivia.
+- **Founder Mode** (Sept 2024 essay; month from its position on https://paulgraham.com/articles.html, reported; no 2026 update found): As you eventually add contractors or employees (Stage 3+), don't blindly delegate critical craft into black boxes (the conventional advice is to "hire good people and give them room to do their jobs"). Stay directly connected to customer reality, skip-level quality, and core product truth without micromanaging trivia.
 - **Relentlessly Resourceful**: When Plan A hits a wall, don't freeze passively waiting for permission—adapt fast, test Plan B within 48 hours, and keep forward velocity alive.
+
+## 7. Power Over Profit (Making Startups Powerful, Sept 2026)
+- Source: https://paulgraham.com/powerful.html. In office hours PG asks: "what would make this company more powerful?" Raising profit only gives increments.
+- Powerful moves he names: own the customer relationship, make money flow through you, build an ecosystem, add network effects, go full stack.
+- On price: "I generally advise startups to sell as cheaply as they need to at first; get all the users, then worry about your margins." This clashes with Campbell and Hormozi: see Clash 6 in `[[00-council-tensions-and-synthesis]]`.

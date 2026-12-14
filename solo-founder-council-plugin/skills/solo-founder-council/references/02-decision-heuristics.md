@@ -26,7 +26,7 @@ Never jump straight to **New** (new product, new channel, new persona) to escape
 3. **NEW**: Only add a second product/channel when *More* and *Better* hit genuine diminishing returns.
 
 ## 5. Price & Positioning Before More Traffic (Campbell + Dunford)
-- **Empirical Leverage**: Improving **monetization/pricing** (~4x impact) and **retention** (~2x impact) routinely beats pouring more budget into **acquisition** (1x impact) (`[[campbell-01-pricing-value-metrics-and-wtp]]`).
+- **Leverage (vendor data, pre-2022; see `campbell-01`)**: Improving **monetization/pricing** (~4x impact) and **retention** (~2x impact) tends to beat pouring more budget into **acquisition** (1x impact) (`[[campbell-01-pricing-value-metrics-and-wtp]]`).
 - Similarly, fixing **weak positioning** multiplies the ROI of every future sales call, landing page visit, and ad dollar (`[[dunford-01-obviously-awesome-positioning]]`). Don't buy traffic to a fuzzy message or broken pricing metric.
 
 ## 6. Volume Calibration Before Calling a Strategy "Dead" (Hormozi + PG)

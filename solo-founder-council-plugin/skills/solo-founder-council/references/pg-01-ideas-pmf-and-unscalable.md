@@ -8,11 +8,12 @@ connections: [pg-02-growth-default-alive-and-focus, 00-council-tensions-and-synt
 Paul Graham's early-stage lens exists to stop founders from dying the #1 startup death: **building something nobody actually wants**—and mistaking polite praise or vanity signups for Product-Market Fit.
 
 ## 1. Organic Startup Ideas vs. Made-Up "Sitcom" Ideas
-- **Core Mechanism**: The best startup ideas are rarely brainstormed on a whiteboard ("What startup should I start?"). They are **noticed** by living at the leading edge of a rapidly changing field and spotting something missing that you or a specific group urgently needs right now.
+- **Core Mechanism**: "The way to get the very best startup ideas is not to look for startup ideas" (PG, *How to Earn a Billion Dollars*, June 2026, https://paulgraham.com/earn.html). Ideas are **noticed** by living at the leading edge of a changing field and spotting something that you and your friends urgently want. The best ones sound bad at first.
+- **Fast-Deciding First Customers**: "Selling to customers like hospitals and school districts is like walking through mud" (PG, *Making Startups Powerful*, Sept 2026, https://paulgraham.com/powerful.html). Prefer early customers who decide quickly (`[[01-applicability-and-solo-lens]]`).
 - **The Well Test (Narrow & Deep > Broad & Shallow)**:
   - A **wide, shallow puddle** (100,000 people vaguely like it) never turns into a business.
   - A **narrow, deep well** (20–100 users desperately need it *today*, even if V1 is ugly and buggy) is where breakout companies begin.
-- **Tarpit Ideas (Danger Warning)**: Ideas that sound appealing to smart founders, seem easy to start, and attract hundreds of startups—yet almost all die because of hidden structural friction (e.g., generic consumer social apps, "discover local events" apps, generic AI wrapper directories). *Diagnostic*: If 50 smart teams already tried this exact idea and died, assume there is a structural tarpit unless you have a concrete new distribution or technical unlock.
+- **Tarpit Ideas (Danger Warning)**: Ideas that sound appealing, seem easy to start, and attract hundreds of startups, yet almost all die of hidden structural friction (e.g., generic consumer social apps, "discover local events" apps, AI wrapper directories). *Diagnostic*: If 50 smart teams already tried this exact idea and died, assume a tarpit unless you have a concrete new distribution or technical unlock.
 
 ## 2. "Make Something People Want" (100 Loving Users Rule)
 - **Why It Beats Early Scaling**: It is vastly easier to expand a small group of users who *love* your product into a large market than to take a huge group of lukewarm users and make them love it.

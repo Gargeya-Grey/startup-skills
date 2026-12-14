@@ -15,8 +15,8 @@ Frameworks work only because they align with stable human psychology. Combining 
 - Both **Dunford** and **Hormozi** emphasize that your biggest competitor is rarely another startup—it is **spreadsheets, manual habits, interns, or doing nothing**.
 - Switching demands money, setup effort, learning curves, and reputational risk. A product that is only 20% better than the status quo loses to inertia every time.
 
-### 2. FOMU — Fear of Messing Up (April Dunford & B2B Indecision Research)
-- **40–60% of B2B deals end in "No Decision"**—not because prospects didn't like you, but because they were terrified of making the *wrong* choice and looking incompetent to their boss, parents, board, or peers (`[[dunford-02-sales-pitch-and-indecision]]`).
+### 2. FOMU — Fear of Messing Up (term and stat from Dixon & McKenna, *The JOLT Effect*; pitch response from Dunford)
+- **40–60% of B2B purchase processes end in "No Decision"** (Matthew Dixon and Ted McKenna, *The JOLT Effect*, as cited in Dunford's article https://lennysnewsletter.com/p/how-to-build-a-killer-sales-pitch). Of those losses, 56% come from indecision (fear of the *wrong* choice and of looking incompetent to a boss, parents, board, or peers) and 44% from a preference for the status quo (https://www.jolteffect.com/blog/what-is-the-jolt-effect) (`[[dunford-02-sales-pitch-and-indecision]]`).
 - **Psychological Fix**: Stop hammering harder on FOMO (hype/urgency) when the buyer is paralyzed by **FOMU**. Instead, reduce uncertainty: teach them *how to evaluate options*, state clearly who your product is *not* for, show proof from peers like them, and offer a safe low-risk entry step.
 
 ### 3. Loss Aversion & Ambiguity Penalty (Hormozi)

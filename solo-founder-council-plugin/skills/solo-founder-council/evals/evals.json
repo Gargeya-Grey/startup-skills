@@ -39,7 +39,7 @@
       "must_run_cli": "positioning-audit",
       "assertions": [
         "Identifies starting at Market Category / inventing a new category as the fatal positioning mistake",
-        "Walks strictly through Steps 1-5 starting with Competitive Alternatives (ChatGPT/status quo) -> Unique Attributes -> Value & Proof -> Best-Fit Buyers -> Big Fish Small Pond category"
+        "Walks strictly through Steps 1-5 starting with Competitive Alternatives (ChatGPT/status quo) -> Unique Attributes -> Value & Proof -> Target Market Characteristics -> Big Fish Small Pond category"
       ]
     },
     {
@@ -82,7 +82,7 @@
       "must_run_cli": "unit-economics",
       "assertions": [
         "Explicitly resolves Clash 3 using 00-council-tensions-and-synthesis",
-        "Computes 30-day CFA failure (~0.25x) while validating LTV potential",
+        "Computes 30-day CFA failure (~0.22x: 30-day gross profit of about $67 vs. $300 CAC; Level 2 self-funded is 30-day gross profit >= CAC, Level 3 compounding is 2x+ CAC) while validating LTV potential",
         "Synthesizes both: keep Campbell's Value Metric for core expansion AND add Hormozi's Annual Prepay (2 mo free) or Guided Setup Upsell to unlock 30-day CFA"
       ]
     },

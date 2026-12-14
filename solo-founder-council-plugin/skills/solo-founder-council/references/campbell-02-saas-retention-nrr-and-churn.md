@@ -1,16 +1,17 @@
 ---
-description: "Patrick Campbell's SaaS retention engine: Voluntary vs Involuntary (Delinquent) Churn recovery (20-40% of churn), Net Revenue Retention (NRR > 100%), Term Optimization, and Salvage Flows."
+description: "Patrick Campbell's SaaS retention engine: Voluntary vs Involuntary (Delinquent) Churn (involuntary is 20-40% of all churn, vendor-reported), Net Revenue Retention (NRR > 100%), Term Optimization, and Salvage Flows."
 connections: [campbell-01-pricing-value-metrics-and-wtp, hormozi-03-money-models-and-cfa, 03-buyer-and-founder-psychology, 01-applicability-and-solo-lens]
 ---
 
 # Patrick Campbell 02 — SaaS Retention, Delinquent Churn & NRR
 
-While **Hormozi** frames retention through the **Churn Ceiling** (`Max Customers = New/mo / Churn`) and **First-Win Onboarding**, **Patrick Campbell** adds the critical **mechanical & subscription-billing layer** that solo SaaS founders routinely overlook—often leaving 20–40% of lost MRR sitting on the table.
+While **Hormozi** frames retention through the **Churn Ceiling** (`Max Customers = New/mo / Churn`) and **First-Win Onboarding**, **Patrick Campbell** adds the critical **mechanical & subscription-billing layer** that solo SaaS founders routinely overlook—since failed payments drive 20–40% of all churn (vendor data).
 
 ## 1. Split Churn Into Two Totally Different Problems
 Never lump all churn into one number. Always separate:
 
-### A. Involuntary (Delinquent) Churn — 20% to 40% of Total SaaS Churn!
+### A. Involuntary (Delinquent) Churn — 20–40% of All Churn (Vendor Data)
+- **Size** (Paddle, May 13, 2026, https://learn.profitwell.com/blog/failed-payments-chargebacks-fltr): failed payments drive "20–40% of all churn"; about 10% of subscription revenue is lost before recovery. One customer (Codeway) recovered 36%: a single vendor case, not a benchmark. The 20–40% is a share of churn, not a recovery rate.
 - **Cause**: Expired cards, bank fraud blocks, insufficient limits, or silent payment retries failing—customers who *wanted* to stay and didn't even realize they cancelled!
 - **Why Solo Founders Love Fixing This First**: Zero product rebuild required; pure high-margin MRR recovery.
 - **Tactical Recovery Stack**:
@@ -19,15 +20,15 @@ Never lump all churn into one number. Always separate:
   3. **Plain-Text Human Recovery Emails**: Short, zero-jargon emails with a **1-click update link (no login wall!)** outperform slick HTML billing templates.
   4. **In-App Graceful Banners**: Soft, helpful in-app banner prompting card update before hard lockout.
 
-### B. Voluntary (Active) Churn — 60% to 80% of Total Churn
+### B. Voluntary (Active) Churn — The Remainder (About 60–80% if Involuntary Is 20–40%)
 Driven by poor customer fit, failed First-Win onboarding, missing habit loops, or price-to-value mismatch. Fix with:
 1. **First-Win Activation (First 7–14 Days)**: Collapse time to the single aha-moment correlated with 6-month survival.
 2. **Usage Drop Intervention**: Alert when core weekly activity drops to zero; trigger a personal Loom or short check-in before they emotionally check out.
 3. **Value Metric Alignment**: Ensure light users aren't overpaying and heavy users see proportional ROI (`[[campbell-01-pricing-value-metrics-and-wtp]]`).
 
-## 2. Term Optimization (The Highest-ROI Mechanical Retention Lever)
-- **Empirical Finding**: Annual/multi-month subscribers churn at **one-third to one-fifth the rate** of monthly subscribers—because monthly billing forces 12 cancel decisions/year vs. 1.
-- **Campbell's Timing Secret**: Do NOT rely only on an annual toggle on the checkout page (cold buyers hesitate to commit upfront). Trigger a **targeted annual upgrade offer at Day 30–90**, right *after* the user has experienced real value ("Love seeing you complete 12 sessions—lock in 2 months free by switching to annual with 1 click").
+## 2. Term Optimization (Hypotheses to Test)
+- **Hypothesis to test (council heuristic; no source found)**: Annual/multi-month subscribers churn far less than monthly ones, because monthly billing forces 12 cancel decisions a year vs. 1. I found no source for a "one-third to one-fifth" rate.
+- **Timing hypothesis (council heuristic, not Campbell's stated rule)**: Do not rely only on an annual toggle at checkout. Test a targeted annual upgrade offer at Day 30–90, right *after* the user has real value ("Love seeing you complete 12 sessions—lock in 2 months free by switching to annual with 1 click"). Keep/kill on annual-plan share and 90-day churn.
 - **Bonus Synergy**: Simultaneously accelerates **Hormozi's CFA cash collection** (`[[hormozi-03-money-models-and-cfa]]`).
 
 ## 3. Cancellation Flows & Salvage Offers (Not Dark Patterns!)

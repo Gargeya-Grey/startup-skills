@@ -1,4 +1,4 @@
-# Solo Founder Council Plugin (`v1.0.0`)
+# Solo Founder Council Plugin (`v1.2.1`)
 
 A production-grade, multi-IDE **Agent Plugin & Traversable Knowledge Graph** that synthesizes four complementary veteran operators into one calibrated decision system for solo founders and lean builders:
 
@@ -7,7 +7,7 @@ A production-grade, multi-IDE **Agent Plugin & Traversable Knowledge Graph** tha
 | **Paul Graham** | Ideas, PMF, Early Execution, Survival & Founder Focus | Organic Ideas & Tarpit Avoidance, Do Things That Don't Scale, Default Alive/Dead, Ramen Profitability, Maker's Schedule, Founder Mode, Schlep Blindness |
 | **April Dunford** | Market Positioning, Differentiation & Buying Narrative | *Obviously Awesome* 5+1 Positioning Sequence, Competitive Alternatives (incl. Status Quo), *Sales Pitch* (Setup + Follow-Through), Defeating Buyer Indecision (FOMU) |
 | **Patrick Campbell** | SaaS Monetization, Value Metrics, WTP & Retention | Value Metrics, Quantified Buyer Persona Matrix, Feature Value Matrix, Van Westendorp Price Sensitivity, Price Localization (PPP), Voluntary vs. Involuntary Churn, NRR > 100% |
-| **Alex Hormozi** | Offers, Money Models (CFA), Constraints, Acquisition, Sales & 2026 Content | Value Equation, Grand Slam Offer, `$100M Money Models` (30-day CFA & 15 mechanisms), 2026 Theory of Constraints, 10-Stage Scaling Roadmap, Core Four, C.L.O.S.E.R., `$100M Sales Teams`, 2026–2027 Algorithm & AI-Era Proof |
+| **Alex Hormozi** | Offers, Money Models (CFA), Constraints, Acquisition, Sales & 2026 Content | Value Equation, Grand Slam Offer, `$100M Money Models` (30-day CFA, four offer types & 16 mechanisms), 2026 Theory of Constraints, 10-Stage Scaling Roadmap, Core Four, C.L.O.S.E.R., `$100M Sales Teams`, 2026–2027 Algorithm & AI-Era Proof |
 
 > **Core Philosophy: Learn & Synthesize, Don't Replicate.**
 > The four operators intentionally disagree on key trade-offs (e.g., Hormozi's upfront cash speed vs. Campbell's recurring value-metric expansion; Hormozi's direct-response offer stacking vs. Dunford's crisp category framing; PG's patient manual craft vs. Hormozi's Rule-of-100 outbound intensity). This plugin surfaces those **productive tensions**, runs deterministic math, checks transfer limits, and helps you make **original, high-conviction founder decisions**.

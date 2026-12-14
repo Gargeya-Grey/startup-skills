@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.2.1 (2026-12-15) — Source corrections
+
+This release brings the public copy up to the maintained version. Versions 1.1.0 to 1.2.0 were not published here.
+
+- **Hormozi, money models:** the CFA levels follow Hormozi's own lesson. Level 1 is the lifetime contribution baseline (lifetime gross profit above CAC, ideally 3x or more). Level 2 is self-funded (30-day gross profit of at least 1x CAC). Level 3 is compounding (at least 2x CAC). `founder_diagnostics.py unit-economics` reports these levels, and it reports a zero CAC instead of dividing by it.
+- **Hormozi, offers:** "Four Offer Types (16 Mechanisms)" replaces the earlier pillar wording, with the course's own names.
+- **Hormozi, constraints:** the step names, the one-week time study and the price-test rule follow Hormozi's own words. The employee bands follow Hormozi's published stage table.
+- **Sources:** quotes from Paul Graham and April Dunford match their published wording. FOMU is credited to Matthew Dixon and Ted McKenna, and the 40–60% figure to *The JOLT Effect*. A council reading or hypothesis now carries a label, so it does not read as an operator's own claim.
+- **SKILL.md:** new guardrail 5, "Source Labels".
+- **Evals:** expectations match the new wording.
+
 ## 1.0.0 (2026-12-04) — Initial Multi-Operator Solo Founder Council Release
 - Renamed and architected as a unified 4-operator strategic council (`solo-founder-council-plugin`) integrating **Paul Graham**, **April Dunford**, **Patrick Campbell**, and **Alex Hormozi (2025–2026)**.
 - Built dual manifests (`plugin.json` + `.claude-plugin/plugin.json`), cross-platform installers (`install.ps1`, `install.sh`), and automated test suite (`verify.py`).

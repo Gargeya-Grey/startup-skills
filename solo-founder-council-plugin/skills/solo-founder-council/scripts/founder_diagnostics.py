@@ -14,19 +14,28 @@ import argparse
 import json
 import math
 import sys
+from fractions import Fraction
 
 
 def _pct_to_dec(val):
-    return val / 100.0 if val > 1.0 else val
+    # Every rate is a percent: 80 means 80%, 1 means 1%, 0.5 means 0.5%.
+    return val / 100.0
+
+
+def _exact(value):
+    # The decimal the user typed, as an exact fraction, so a threshold test has no float error.
+    return Fraction(repr(float(value)))
 
 
 def cmd_unit_economics(args):
     price = args.price
     gm = _pct_to_dec(args.gross_margin)
     if gm <= 0 or gm > 1:
-        raise ValueError("gross_margin must be in (0, 100] percent or (0, 1] decimal.")
+        raise ValueError("gross margin must be a percent above 0 and at most 100 (80 means 80%).")
     cac = args.cac
     churn = _pct_to_dec(args.monthly_churn)
+    if churn < 0 or churn > 1:
+        raise ValueError("monthly churn must be a percent from 0 to 100 (5 means 5%).")
     exp = _pct_to_dec(args.monthly_expansion)
     cash_30d = args.cash_30d if args.cash_30d is not None else price
     init_cogs = args.initial_cogs if args.initial_cogs is not None else (cash_30d * (1.0 - gm))
@@ -48,8 +57,9 @@ def cmd_unit_economics(args):
 
     ltv_cac = (ltv_gp / cac) if cac > 0 else float("inf")
     payback = (cac / monthly_gp) if monthly_gp > 0 else float("inf")
-    # CFA (Acquisition.com Money Models lesson, https://www.acquisition.com/training/money/context):
-    # Level 2 (self-funded) is 30-day gross profit >= CAC; Level 3 (compounding) is >= 2x CAC (see /training/money/cfa).
+    # CFA levels (Acquisition.com CFA lesson, https://www.acquisition.com/training/money/cfa):
+    # Level 1, Contribution baseline: lifetime gross profit > CAC. Level 2, Self-funded (1x CFA): 30-day gross profit > 1x CAC.
+    # Level 3, Compounding (2x+ CFA): 30-day gross profit > 2x CAC. An exact tie is not "above".
     # Gross profit is already net of COGS, so COGS is not added to CAC.
     gp_30d = cash_30d - init_cogs
     cfa_ratio = (gp_30d / cac) if cac > 0 else None
@@ -58,18 +68,25 @@ def cmd_unit_economics(args):
     monthly_nrr = 1.0 + exp - churn
     annual_nrr_pct = (monthly_nrr ** 12) * 100.0 if churn > 0 or exp > 0 else 100.0
 
+    # The level tests use exact values: an exact tie stays below a level, and any real excess reaches it.
+    gm_x = _exact(args.gross_margin) / 100
+    cash_30d_x = _exact(cash_30d)
+    init_cogs_x = _exact(args.initial_cogs) if args.initial_cogs is not None else cash_30d_x * (1 - gm_x)
+    gp_30d_x, cac_x = cash_30d_x - init_cogs_x, _exact(cac)
+    monthly_gp_x, churn_x = _exact(price) * gm_x, _exact(args.monthly_churn) / 100
     if cfa_ratio is None:
-        cfa_status = ("CASH_DRAINING (no CAC entered, but 30-day gross profit is negative: fix price or delivery cost)" if gp_30d < 0
+        cfa_status = ("CASH_DRAINING (no CAC entered, but 30-day gross profit is negative. Council advice: fix price or delivery cost)" if gp_30d < 0
                       else "ZERO_CAC (no acquisition cost entered: the CFA ratio does not apply)")
-    elif cfa_ratio >= 2.0:
-        cfa_status = "COMPOUNDING_CFA (Level 3, >=2x CAC in 30-day gross profit: each customer funds the next)"
-    elif cfa_ratio >= 1.0:
-        cfa_status = "SELF_FUNDED_CFA (Level 2, 1x-2x CAC: 30-day gross profit covers CAC; add annual prepay or an upsell to reach Level 3)"
+    elif gp_30d_x > 2 * cac_x:
+        cfa_status = "COMPOUNDING_CFA (Level 3, Compounding (2x+ CFA): 30-day gross profit > 2x CAC, so each customer funds the next)"
+    elif gp_30d_x > cac_x:
+        cfa_status = "SELF_FUNDED_CFA (Level 2, Self-funded (1x CFA): 30-day gross profit > 1x CAC, but not > 2x CAC. Council advice: add annual prepay or an upsell to reach Level 3)"
     else:
-        # Level 1 (lifetime baseline, /training/money/cfa): lifetime gross profit > CAC. With 0% churn the lifetime is unbounded.
-        lifetime_covers_cac = (monthly_gp > 0) if churn <= 0 else (ltv_gp > cac)
-        cfa_status = ("LIFETIME_BASELINE_CFA (Level 1: lifetime gross profit covers CAC, but 30-day gross profit does not, so each new customer drains cash until payback; fix Money Model / Annual Prepay before scaling paid ads)" if lifetime_covers_cac
-                      else "CASH_DRAINING (below Level 1: lifetime gross profit does not cover CAC; fix price, margin or retention before any paid acquisition)")
+        # Level 1, Contribution baseline: lifetime gross profit (monthly gross profit / churn) > CAC.
+        # With 0% churn the lifetime is unbounded.
+        above_baseline = (monthly_gp_x > 0) if churn_x == 0 else (monthly_gp_x > cac_x * churn_x)
+        cfa_status = ("CONTRIBUTION_BASELINE (Level 1, Contribution baseline: lifetime gross profit > CAC, but 30-day gross profit is not > CAC, so each new customer ties up cash until payback. Council advice: improve the money model or test annual prepay before scaling paid ads)" if above_baseline
+                      else "CASH_DRAINING (below Level 1: lifetime gross profit is not > CAC. Council advice: improve price, gross margin or retention, or cut CAC, before any paid acquisition)")
 
     flags = []
     if gm < 0.70:
@@ -78,8 +95,8 @@ def cmd_unit_economics(args):
         flags.append(f"High monthly churn ({churn*100:.1f}% -> {lifespan:.1f} mo lifespan) — fix First-Win onboarding & involuntary dunning first.")
     if cac > 0 and ltv_cac < 3.0:
         flags.append(f"LTV:CAC ({ltv_cac:.2f}x) below 3:1 floor — fix positioning/pricing/retention before scaling spend.")
-    if cac > 0 and cfa_ratio < 1.0:
-        flags.append("Fails 30-day CFA check — add annual continuity discount (2 mo free) or implementation upsell.")
+    if cac > 0 and gp_30d_x <= cac_x:
+        flags.append("Below Level 2, Self-funded (1x CFA): 30-day gross profit is not > CAC. Council advice: add an annual continuity discount (2 months free) or an implementation upsell.")
     if annual_nrr_pct < 90.0 and churn > 0:
         flags.append(f"Projected Annual NRR ({annual_nrr_pct:.1f}%) is leaky (<90%) — align Value Metric + Term Optimization.")
     if not flags:
@@ -354,10 +371,10 @@ def main():
     # 1. unit-economics
     p1 = sub.add_parser("unit-economics", help="LTV, LTV:CAC, Payback, 30d CFA, Churn Ceiling, NRR")
     p1.add_argument("--price", type=float, required=True)
-    p1.add_argument("--gross-margin", type=float, required=True)
+    p1.add_argument("--gross-margin", type=float, required=True, help="Gross margin %% (e.g., 80 for 80%%)")
     p1.add_argument("--cac", type=float, required=True)
-    p1.add_argument("--monthly-churn", type=float, default=0.0)
-    p1.add_argument("--monthly-expansion", type=float, default=0.0)
+    p1.add_argument("--monthly-churn", type=float, default=0.0, help="Monthly churn %% (e.g., 5 for 5%%, 1 for 1%%)")
+    p1.add_argument("--monthly-expansion", type=float, default=0.0, help="Monthly expansion %% (e.g., 2 for 2%%)")
     p1.add_argument("--cash-30d", type=float, default=None)
     p1.add_argument("--initial-cogs", type=float, default=None)
     p1.add_argument("--new-customers-per-month", type=float, default=None)

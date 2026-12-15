@@ -1,6 +1,6 @@
 {
   "name": "solo-founder-council-plugin",
-  "version": "1.2.2",
+  "version": "1.2.5",
   "description": "Multi-operator strategic decision council for solo founders: Paul Graham (PMF & Default Alive), April Dunford (Positioning & Sales Narrative), Patrick Campbell (SaaS Pricing & NRR), and Alex Hormozi (2025-2026 Offers, Money Models/CFA, Constraints, Leads & AI-Era Content) with built-in stdlib quantitative diagnostics.",
   "author": {
     "name": "Independent Educational Synthesis"

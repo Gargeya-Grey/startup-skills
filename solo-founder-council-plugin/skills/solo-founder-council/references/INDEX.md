@@ -59,5 +59,5 @@ STAGE 2-4 (Predictable Acquisition, Cash Payback & Retention)
 - **Alex Hormozi**
   - `[[hormozi-01-constraints-and-10-stages]]` — Theory of Constraints 4 steps (Nov–Dec 2026 episode, reported) + 10-Stage Scaling Roadmap (Stages 0–9; employee bands from Acquisition.com, graduation actions adapted by the council; Solo Stages 0–2 gating).
   - `[[hormozi-02-offers-and-value-equation]]` — Value Equation, 4 Market Criteria, Delivery Cube, Trim & Stack, 4 Guarantee Types, Real Scarcity/Urgency, MAGIC Naming.
-  - `[[hormozi-03-money-models-and-cfa]]` — `$100M Money Models`: Client Financed Acquisition (CFA Level 2, self-funded: 30-day gross profit >= CAC; Level 3, compounding: >= 2x CAC) + 16 Attraction/Upsell/Downsell/Continuity mechanisms.
+  - `[[hormozi-03-money-models-and-cfa]]` — `$100M Money Models`: Client Financed Acquisition (Level 2, Self-funded (1x CFA): 30-day gross profit > 1x CAC; Level 3, Compounding (2x+ CFA): > 2x CAC) + 16 Attraction/Upsell/Downsell/Continuity mechanisms.
   - `[[hormozi-04-leads-sales-and-2026-content]]` — Core Four, Rule of 100, 4 Lead Getters, C.L.O.S.E.R. + 3 Objections + `$100M Sales Teams` (free course), 2026–2027 Algorithm & Proof-over-AI Content, Creator Risk Spectrum, AI-Era Wealth Filter (stated views vs. council synthesis).

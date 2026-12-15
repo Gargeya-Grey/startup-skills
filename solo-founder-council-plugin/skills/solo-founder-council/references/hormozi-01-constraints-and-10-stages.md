@@ -40,5 +40,5 @@ Employee bands and the rule "Count employees, not freelancers" come from Acquisi
 - Run `python scripts/founder_diagnostics.py stage-check` to lock your stage and check metric overrides.
 - **Zero/few buyer conversations/wk** -> Acquisition constraint (`[[hormozi-04-leads-sales-and-2026-content]]`).
 - **Conversations happen, <15% convert** -> Positioning, Offer, or Sales constraint (`[[dunford-01-obviously-awesome-positioning]]`, `[[hormozi-02-offers-and-value-equation]]`).
-- **People buy, 30-day gross profit < CAC** -> Money Model / Pricing constraint (`[[hormozi-03-money-models-and-cfa]]`, `[[campbell-01-pricing-value-metrics-and-wtp]]`).
+- **People buy, 30-day gross profit <= CAC** -> Money Model / Pricing constraint (`[[hormozi-03-money-models-and-cfa]]`, `[[campbell-01-pricing-value-metrics-and-wtp]]`).
 - **People buy, >8% monthly churn** -> Retention/Onboarding constraint (`[[campbell-02-saas-retention-nrr-and-churn]]`).

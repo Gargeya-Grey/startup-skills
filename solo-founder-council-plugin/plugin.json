@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "solo-founder-council-plugin",
-  "version": "1.2.4",
+  "version": "1.2.5",
   "description": "Traversable multi-operator strategic decision plugin for solo founders combining Paul Graham (PMF, unscalable execution, Default Alive, Founder Mode), April Dunford (Obviously Awesome positioning, Sales Pitch, defeating buyer indecision), Patrick Campbell (SaaS monetization, value metrics, WTP, NRR & retention), and Alex Hormozi (2025-2026 Offers, $100M Money Models/CFA, Theory of Constraints, 10-Stage Roadmap, Leads, Sales & AI-era Content) with deterministic stdlib Python diagnostics.",
   "author": "Independent Educational Synthesis (Non-Affiliated)",
   "license": "MIT",

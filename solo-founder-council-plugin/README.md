@@ -1,4 +1,4 @@
-# Solo Founder Council Plugin (`v1.2.4`)
+# Solo Founder Council Plugin (`v1.2.5`)
 
 A production-grade, multi-IDE **Agent Plugin & Traversable Knowledge Graph** that synthesizes four complementary veteran operators into one calibrated decision system for solo founders and lean builders:
 

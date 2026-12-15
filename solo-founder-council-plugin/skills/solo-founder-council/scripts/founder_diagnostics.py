@@ -14,6 +14,7 @@ import argparse
 import json
 import math
 import sys
+from fractions import Fraction
 
 
 def _pct_to_dec(val):
@@ -21,9 +22,9 @@ def _pct_to_dec(val):
     return val / 100.0
 
 
-def _cents(dollars):
-    # Compare money in whole cents, so a float error cannot lift an exact tie above a threshold.
-    return round(dollars * 100)
+def _exact(value):
+    # The decimal the user typed, as an exact fraction, so a threshold test has no float error.
+    return Fraction(repr(float(value)))
 
 
 def cmd_unit_economics(args):
@@ -67,17 +68,23 @@ def cmd_unit_economics(args):
     monthly_nrr = 1.0 + exp - churn
     annual_nrr_pct = (monthly_nrr ** 12) * 100.0 if churn > 0 or exp > 0 else 100.0
 
-    gp_30d_c, cac_c = _cents(gp_30d), _cents(cac)
+    # The level tests use exact values: an exact tie stays below a level, and any real excess reaches it.
+    gm_x = _exact(args.gross_margin) / 100
+    cash_30d_x = _exact(cash_30d)
+    init_cogs_x = _exact(args.initial_cogs) if args.initial_cogs is not None else cash_30d_x * (1 - gm_x)
+    gp_30d_x, cac_x = cash_30d_x - init_cogs_x, _exact(cac)
+    monthly_gp_x, churn_x = _exact(price) * gm_x, _exact(args.monthly_churn) / 100
     if cfa_ratio is None:
         cfa_status = ("CASH_DRAINING (no CAC entered, but 30-day gross profit is negative. Council advice: fix price or delivery cost)" if gp_30d < 0
                       else "ZERO_CAC (no acquisition cost entered: the CFA ratio does not apply)")
-    elif gp_30d_c > 2 * cac_c:
+    elif gp_30d_x > 2 * cac_x:
         cfa_status = "COMPOUNDING_CFA (Level 3, Compounding (2x+ CFA): 30-day gross profit > 2x CAC, so each customer funds the next)"
-    elif gp_30d_c > cac_c:
+    elif gp_30d_x > cac_x:
         cfa_status = "SELF_FUNDED_CFA (Level 2, Self-funded (1x CFA): 30-day gross profit > 1x CAC, but not > 2x CAC. Council advice: add annual prepay or an upsell to reach Level 3)"
     else:
-        # Level 1, Contribution baseline: lifetime gross profit > CAC. With 0% churn the lifetime is unbounded.
-        above_baseline = (monthly_gp > 0) if churn <= 0 else (_cents(ltv_gp) > cac_c)
+        # Level 1, Contribution baseline: lifetime gross profit (monthly gross profit / churn) > CAC.
+        # With 0% churn the lifetime is unbounded.
+        above_baseline = (monthly_gp_x > 0) if churn_x == 0 else (monthly_gp_x > cac_x * churn_x)
         cfa_status = ("CONTRIBUTION_BASELINE (Level 1, Contribution baseline: lifetime gross profit > CAC, but 30-day gross profit is not > CAC, so each new customer ties up cash until payback. Council advice: improve the money model or test annual prepay before scaling paid ads)" if above_baseline
                       else "CASH_DRAINING (below Level 1: lifetime gross profit is not > CAC. Council advice: improve price, gross margin or retention, or cut CAC, before any paid acquisition)")
 
@@ -88,8 +95,8 @@ def cmd_unit_economics(args):
         flags.append(f"High monthly churn ({churn*100:.1f}% -> {lifespan:.1f} mo lifespan) — fix First-Win onboarding & involuntary dunning first.")
     if cac > 0 and ltv_cac < 3.0:
         flags.append(f"LTV:CAC ({ltv_cac:.2f}x) below 3:1 floor — fix positioning/pricing/retention before scaling spend.")
-    if cac > 0 and gp_30d_c <= cac_c:
-        flags.append("Fails 30-day CFA check — add annual continuity discount (2 mo free) or implementation upsell.")
+    if cac > 0 and gp_30d_x <= cac_x:
+        flags.append("Below Level 2, Self-funded (1x CFA): 30-day gross profit is not > CAC. Council advice: add an annual continuity discount (2 months free) or an implementation upsell.")
     if annual_nrr_pct < 90.0 and churn > 0:
         flags.append(f"Projected Annual NRR ({annual_nrr_pct:.1f}%) is leaky (<90%) — align Value Metric + Term Optimization.")
     if not flags:

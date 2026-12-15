@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.5 (2026-12-15) — Review fixes
+
+- **`founder_diagnostics.py unit-economics`:** the CFA level tests use exact values of the typed inputs, not whole cents. An exact tie still stays below a level, and any real excess, even half a cent, now reaches it. The flag for 30-day gross profit not above CAC now starts its advice with "Council advice".
+- **`verify.py`:** checks that `hormozi-03` states the three levels with the lesson's names and a strict ">", and that gross margin, churn, expansion and growth rate are all read as percents.
+
 ## 1.2.4 (2026-12-15) — Percent inputs
 
 - **`founder_diagnostics.py unit-economics`:** every rate is a percent. `--monthly-churn 1` now means 1%, not 100%, and `--gross-margin 0.8` means 0.8%, not 80%. Before this release, a value of 1 or less was read as a decimal. A monthly churn above 100% now gives an error.

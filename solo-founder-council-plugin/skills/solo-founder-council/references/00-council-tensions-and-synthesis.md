@@ -25,7 +25,7 @@ Single-guru advice creates blind spots. The entire value of a **4-operator counc
   - For **services/coaching/SMB**: Hormozi's explicit value stack converts strongly. For **SaaS/EdTech/Enterprise**: Dunford's clean narrative + low-ego pilot de-risking wins.
 
 ### Clash 3: "Upfront 30-Day Cash Recovery (CFA)" (Hormozi) vs. "Recurring Value-Metric Expansion (NRR)" (Campbell)
-- **Alex Hormozi's Pull**: Recover CAC from 30-day gross profit (Level 2, self-funded: 1x CAC; Level 3, compounding: 2x+ CAC, so each customer funds the next) via upfront cash, anchor upsells, and prepay offers so customer acquisition self-funds (`[[hormozi-03-money-models-and-cfa]]`).
+- **Alex Hormozi's Pull**: Recover CAC from 30-day gross profit (Level 2, Self-funded (1x CFA): 30-day gross profit > 1x CAC; Level 3, Compounding (2x+ CFA): > 2x CAC, so each customer funds the next) via upfront cash, anchor upsells, and prepay offers so customer acquisition self-funds (`[[hormozi-03-money-models-and-cfa]]`).
 - **Patrick Campbell's Pull**: Optimize SaaS monetization around a **Value Metric** (seats, active students, usage) that starts accessible and compounds via expansion revenue (NRR > 100%), avoiding heavy upfront friction that kills self-serve conversion (`[[campbell-01-pricing-value-metrics-and-wtp]]`).
 - **Synthesis Rule**:
   - **Bootstrapped Solo Founder with Paid Acquisition**: Combine both! Use **Campbell's Value Metric** for the core pricing architecture, and layer **Hormozi's Annual Continuity Discount (2 months free) or Guided Implementation Sprint** as an optional upfront cash engine to shorten CAC payback.

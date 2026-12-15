@@ -10,11 +10,11 @@ A great single offer gets sales; a **Money Model** (an intentional offer sequenc
 ## 1. Client Financed Acquisition (CFA) Math
 Bootstrapped solo founders stall on paid acquisition when CAC takes 6–12 months to recover.
 
-$$\text{30-Day Gross Profit per Customer} \ge \text{CAC}$$
+$$\text{30-Day Gross Profit per Customer} > \text{CAC}$$
 
-- **Level 1, Lifetime Contribution Baseline**: lifetime gross profit exceeds CAC, ideally by at least 3x (https://www.acquisition.com/training/money/cfa, read 2026-12-15).
-- **Level 2, Self-Funded CFA (>=1x CAC)**: Acquisition.com's Money Models lesson states the rule as first-30-day gross profit greater than the cost of acquiring that customer (https://www.acquisition.com/training/money/context, read 2026-12-14). Gross profit is already net of COGS, so never add COGS to CAC: that double counts.
-- **Level 3, Compounding CFA (>=2x CAC)**: 30-day gross profit of at least 2x CAC funds the *next* customer inside the same 30-day cycle. The CFA lesson calls two times "the minimum threshold" for this level (https://www.acquisition.com/training/money/cfa).
+- **Level 1, Contribution baseline**: lifetime gross profit exceeds CAC, ideally by at least 3x (https://www.acquisition.com/training/money/cfa, read 2026-12-15).
+- **Level 2, Self-funded (1x CFA)**: 30-day gross profit > 1x CAC. Acquisition.com's Money Models lesson states the rule as first-30-day gross profit greater than the cost of acquiring that customer (https://www.acquisition.com/training/money/context, read 2026-12-14). Gross profit is already net of COGS, so never add COGS to CAC: that double counts.
+- **Level 3, Compounding (2x+ CFA)**: 30-day gross profit > 2x CAC funds the *next* customer inside the same 30-day cycle. The CFA lesson calls two times "the minimum threshold" for this level (https://www.acquisition.com/training/money/cfa).
 - **Gross Margin Floor**: Target **>=80% gross margins** on software/digital/high-leverage services so revenue translates into usable cash.
 - **Always Verify**: Run `python scripts/founder_diagnostics.py unit-economics` before scaling paid spend.
 
